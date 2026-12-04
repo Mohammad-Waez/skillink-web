@@ -1,0 +1,128 @@
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Design tokens. Channels are space-separated RGB so Tailwind can apply alpha.
+  Brand colors come from the logo: navy #0C2E7C, sky #7DC6FF, gold #FDC428.
+*/
+:root {
+  --bg: 246 248 253;
+  --surface: 255 255 255;
+  --surface-2: 238 243 251;
+  --ink: 38 50 76;
+  --ink-strong: 12 36 96;
+  --muted: 90 103 132;
+  --line: 214 224 240;
+
+  --primary: 12 46 124;
+  --primary-hover: 20 56 138;
+  --primary-fg: 255 255 255;
+  --primary-soft: 222 232 253;
+
+  --accent: 253 196 40;
+  --accent-fg: 12 36 96;
+
+  --success: 18 115 55;
+  --success-solid: 21 128 61;
+  --danger-solid: 200 32 44;
+  --success-soft: 220 245 229;
+  --danger: 200 32 44;
+  --danger-soft: 253 229 231;
+  --warning: 140 85 0;
+  --warning-soft: 255 240 190;
+
+  --focus: 48 150 240;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 8 14 30;
+  --surface: 15 23 46;
+  --surface-2: 22 33 62;
+  --ink: 214 224 244;
+  --ink-strong: 244 247 255;
+  --muted: 148 163 194;
+  --line: 38 52 88;
+
+  --primary: 125 198 255;
+  --primary-hover: 160 214 255;
+  --primary-fg: 8 28 74;
+  --primary-soft: 24 42 84;
+
+  --accent: 253 196 40;
+  --accent-fg: 12 36 96;
+
+  --success: 110 215 150;
+  --success-solid: 18 120 60;
+  --danger-solid: 200 40 52;
+  --success-soft: 18 58 40;
+  --danger: 255 140 148;
+  --danger-soft: 72 24 32;
+  --warning: 255 212 84;
+  --warning-soft: 64 48 8;
+
+  --focus: 253 196 40;
+  color-scheme: dark;
+}
+
+/* Drawer slides in from the start edge: right in RTL, left in LTR. */
+[dir='rtl'] {
+  --drawer-from: 100%;
+}
+[dir='ltr'] {
+  --drawer-from: -100%;
+}
+
+@layer base {
+  html {
+    font-family: 'IBM Plex Sans Arabic', system-ui, Tahoma, sans-serif;
+    font-variant-numeric: lining-nums;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-bg text-ink antialiased;
+    line-height: 1.75;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ink-strong;
+    line-height: 1.35;
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.5);
+  }
+  :focus-visible {
+    outline: 3px solid rgb(var(--focus) / 0.9);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
